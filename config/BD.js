@@ -1,15 +1,27 @@
-import mongoose from "mongoose";
+// db.js
+import mongoose
+ from "mongoose";
+let cached = global._mongoose;
+if (!cached) cached = global._mongoose = { conn: null, promise: null };
 
-const connectDB = (req, res, next) => {
-  mongoose
-    .connect(process.env.DATABASE_URL)
-    .then(() => {
-      console.log("connect db successfully");
-     
-    })
-    .catch((err) => {
-      console.log("failed to connect to db");
+async function connectDB() {
+  if (cached.conn) return cached.conn;
+
+  if (!cached.promise) {
+    cached.promise = mongoose.connect(process.env.DATABASE_URL, {
+      bufferCommands: false,          // fail fast instead of silently queuing
+      serverSelectionTimeoutMS: 10000,
     });
-};
+  }
 
-export default connectDB;
+  try {
+    cached.conn = await cached.promise;
+    console.log("connected db")
+  } catch (err) {
+    cached.promise = null; // allow a retry on the next request
+    throw err;
+  }
+  return cached.conn;
+}
+
+export {connectDB}
