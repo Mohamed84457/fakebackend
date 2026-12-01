@@ -5,7 +5,7 @@ import crypto from "crypto";
 import userModel from "../models/userModel.js";
 // utils
 import { sendEmail } from "../utils/mail.js";
-import publicReportModel from "../models/publicReportsModel.js";
+import PublicReportModel from "../models/publicReportsModel.js";
 
 // register
 const register = async (req, res) => {
@@ -440,7 +440,7 @@ const getMe = async (req, res) => {
 
 const getPublicReportData = async (req, res) => {
   try {
-    const allPublicReports = await publicReportModel
+    const allPublicReports = await PublicReportModel
       .find()
       .select("-Reporter_ID") // remove this line if you want to return it
       .lean();

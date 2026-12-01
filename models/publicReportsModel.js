@@ -1,5 +1,5 @@
 // models/publicReport.model.js
-const mongoose = require("mongoose");
+import mongoose from "mongoose";
 
 const publicReportSchema = new mongoose.Schema(
   {
@@ -28,7 +28,8 @@ const publicReportSchema = new mongoose.Schema(
   {
     versionKey: false, // no __v in the output
     collection: "publicreports",
-  }
+  },
 );
 
-module.exports = mongoose.model("PublicReport", publicReportSchema);
+const PublicReportModel = mongoose.model("PublicReport", publicReportSchema);
+export default PublicReportModel;
