@@ -25,6 +25,8 @@ App.use("/api",publicRoutesRouter)
 
 
 
-App.listen(3000,()=>{
-    console.log("server run in port 3000")
-})
+const PORT = process.env.PORT || 3000;
+
+App.listen(PORT, () => {
+    console.log(`server run in port ${PORT}`);
+});
