@@ -14,7 +14,19 @@ App.use(express.static("public")); // to serve static files like images
 
 
 // Ensure Database Connection Middleware for Serverless & Local
-await connectDB();
+// Ensure Database Connection Middleware for Serverless & Local
+App.use(async (req, res, next) => {
+  try {
+    await connectDB();
+    next();
+  } catch (error) {
+    console.error("Database connection error:", error);
+    res.status(500).json({
+      success: false,
+      message: "Database connection failed",
+    });
+  }
+});
 
 
 // routes
