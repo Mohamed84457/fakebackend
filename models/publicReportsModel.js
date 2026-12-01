@@ -1,76 +1,34 @@
-import mongoose from "mongoose";
+// models/publicReport.model.js
+const mongoose = require("mongoose");
 
 const publicReportSchema = new mongoose.Schema(
   {
-    reportId: {
-      type: String,
-     
-    },
+    _id: String, // ids look like "rep_0037", not ObjectIds
 
-    // Report information
-    reportType: {
-      type: String,
-    },
+    Report_ID: String, // not unique, the test data has duplicates
+    Report_Type: String,
+    Description: String,
 
-    description: {
-      type: String,
-    },
+    City: String,
+    District: String,
+    Latitude: Number,
+    Longitude: Number,
 
-    // Location information
-    city: {
-      type: String,
-    },
+    Severity: String,
+    Status: String,
 
-    district: {
-      type: String,
-    },
+    // Strings, because values like "not-a-date" would fail a Date cast
+    Created_At: String,
+    Resolved_At: String,
 
-    latitude: {
-      type: Number,
-    },
-
-    longitude: {
-      type: Number,
-    },
-
-    // Report classification
-    severity: {
-      type: String,
-    },
-
-    status: {
-      type: String,
-    },
-
-    Resolved_At: {
-      type: String,
-    },
-
-    AI_Confidence: {
-      type: String,
-    },
-
-    // Reporter information
-    Votes: {
-      type: String,
-    },
-
-    Reporter_ID: {
-      type: String,
-    },
+    AI_Confidence: Number,
+    Votes: Number,
+    Reporter_ID: String,
   },
   {
-    timestamps: true,
-  },
+    versionKey: false, // no __v in the output
+    collection: "publicreports",
+  }
 );
 
-// Generate report ID automatically
-publicReportSchema.pre("save", async function () {
-  if (!this.reportId) {
-    this.reportId = `WR-${Date.now()}-${Math.floor(Math.random() * 1000)}`;
-  }
-});
-
-const publicReportModel = mongoose.model("PublicReport", publicReportSchema);
-
-export default publicReportModel;
+module.exports = mongoose.model("PublicReport", publicReportSchema);
